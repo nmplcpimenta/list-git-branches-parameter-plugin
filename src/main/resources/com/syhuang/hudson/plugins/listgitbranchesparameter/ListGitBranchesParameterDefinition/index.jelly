@@ -5,13 +5,12 @@
     <st:adjunct includes="io.jenkins.plugins.jquery3" />
     <st:adjunct includes="com.syhuang.hudson.plugins.listgitbranchesparameter.ListGitBranchesParameterDefinition.list-git-branches"/>
     <j:set var="divId" value="${it.divUUID}" scope="parent" />
-    <j:set var="escapeEntryTitleAndDescription" value="false"/>
-    <f:entry title="${h.escape(it.name)}" description="${it.formattedDescription}">
+    <f:entry title="${h.escape(it.displayLabel)}" description="${it.formattedDescription}">
         <!-- this div is required because of ParametersDefinitionProperty.java#117 -->
         <div name="parameter" id="${divId}">
             <st:adjunct includes="lib.form.select.select"/>
             <input type="hidden" name="name" value="${it.name}"/>
-            <select name="value" class="jenkins-select__input" size="${it.listSize}" style="min-width: 200px" id="select"
+            <select name="value" class="select jenkins-select__input" size="${it.listSize}" style="min-width: 200px" id="select"
                     fillUrl="${h.getCurrentDescriptorByNameUrl()}/${it.descriptor.descriptorUrl}/fillValueItems?param=${it.name}">
                 <option value="">${%Retrieving tags…}</option>
             </select>
@@ -20,7 +19,7 @@
                        style="vertical-align: top" id="filter"/>
             </j:if>
             <span class="lgbp-quick-filter-data-holder" data-selected-value="${it.selectedValue}"
-                  data-default-value="${it.defaultValue}" data-div-id="${divId}"/>
+                  data-default-value="${h.escape(it.defaultValue)}" data-div-id="${divId}"/>
         </div>
     </f:entry>
 </j:jelly>

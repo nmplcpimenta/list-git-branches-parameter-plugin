@@ -29,6 +29,7 @@ import org.jenkinsci.plugins.gitclient.GitClient;
 import org.jvnet.localizer.ResourceBundleHolder;
 import org.kohsuke.stapler.AncestorInPath;
 import org.kohsuke.stapler.DataBoundConstructor;
+import org.kohsuke.stapler.DataBoundSetter;
 import org.kohsuke.stapler.QueryParameter;
 import org.kohsuke.stapler.StaplerRequest2;
 
@@ -62,6 +63,7 @@ public class ListGitBranchesParameterDefinition extends ParameterDefinition impl
     private SelectedValue selectedValue;
     private Boolean quickFilterEnabled;
     private String listSize;
+    private String label;
 
 
     @DataBoundConstructor
@@ -193,6 +195,23 @@ public class ListGitBranchesParameterDefinition extends ParameterDefinition impl
 
     public Boolean getQuickFilterEnabled() {
         return quickFilterEnabled;
+    }
+
+    public String getLabel() {
+        return label;
+    }
+
+    @DataBoundSetter
+    public void setLabel(String label) {
+        this.label = label;
+    }
+
+    /**
+     * Returns the label for display purposes. Falls back to the parameter name
+     * if label is null or blank (backward compatibility with old configurations).
+     */
+    public String getDisplayLabel() {
+        return StringUtils.isNotBlank(label) ? label : getName();
     }
 
     public String getDefaultValue() {

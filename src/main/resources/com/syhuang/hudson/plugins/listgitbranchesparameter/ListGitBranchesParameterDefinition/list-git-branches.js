@@ -135,7 +135,7 @@ var ListGitBranches = ListGitBranches || (function() {
             for (var i = 0; i < filteredOptions.length ; ++i) {
                 var opt = document.createElement('option');
                 opt.value = filteredOptions[i].value;
-                opt.innerHTML = filteredOptions[i].innerHTML;
+                opt.textContent = filteredOptions[i].textContent;
                 jQuery3(filteredElement).append(opt);
             }
 
@@ -157,7 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const { divId, defaultValue, selectedValue } = dataHolder.dataset;
 
         var parentDiv = jQuery3(`#${divId}`);
-        new ListGitBranches.QuickFilter(parentDiv.find('.select').get(0),
+        new ListGitBranches.QuickFilter(parentDiv.find('.jenkins-select__input').get(0),
             parentDiv.find('.git_parameter_quick_filter').get(0),
             selectedValue, defaultValue);
     });
